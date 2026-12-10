@@ -195,7 +195,8 @@ def callback():
   html,body{height:100%;margin:0;background:#000 url('/static/background.gif') center/cover no-repeat;}
   body{display:flex;align-items:center;justify-content:center;}
   .msg{color:#000;font-family:"Black Ops One","Courier New",monospace;font-size:clamp(18px,4.5vw,42px);
-       text-align:center;letter-spacing:2px;padding:0 20px;}
+       text-align:center;letter-spacing:2px;padding:24px 28px;
+       background:rgba(255,255,255,0.92);border:3px solid #000;}
   .msg a{color:#000;text-decoration:underline;}
   .msg a:hover{color:#ff2b2b;}
 </style></head>

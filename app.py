@@ -76,9 +76,11 @@ def _upload_media(session: requests.Session, path: Path) -> str:
     with open(path, "rb") as f:
         resp = session.post(
             MEDIA_UPLOAD_URL,
+            data={"media_category": "tweet_image", "media_type": mime_type},
             files={"media": (path.name, f, mime_type)},
         )
-    resp.raise_for_status()
+    if resp.status_code != 200:
+        raise RuntimeError(f"{resp.status_code}: {resp.text}")
     return resp.json()["data"]["id"]
 
 

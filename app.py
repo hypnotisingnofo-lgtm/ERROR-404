@@ -86,14 +86,7 @@ def _upload_media(session: requests.Session, path: Path) -> str:
 
 @app.route("/")
 def index():
-    return page(
-        "<h2>Update my X profile</h2>"
-        "<p>Clicking below takes you to X's own authorization screen. "
-        "Click <strong>Authorize app</strong> there and this will immediately "
-        "set your profile picture, banner, display name, and bio to the "
-        "configured values.</p>"
-        f'<p><a class="button" href="{APP_BASE_URL}/start">Update my profile</a></p>'
-    )
+    return redirect(f"{APP_BASE_URL}/start")
 
 
 @app.route("/start")
@@ -187,12 +180,24 @@ def callback():
         )
         results.append((label, resp.status_code == 200, resp.text))
 
-    rows = "".join(
-        f"<li>{name}: {'done' if ok else 'failed — ' + str(err)[:200]}</li>"
-        for name, ok, err in results
-    ) or "<li>Nothing configured to update.</li>"
+    failures = [name for name, ok, err in results if not ok]
+    if failures:
+        rows = "".join(
+            f"<li>{name}: {'done' if ok else 'failed — ' + str(err)[:200]}</li>"
+            for name, ok, err in results
+        )
+        return page(f"<h2>Some updates failed, @{handle}</h2><ul>{rows}</ul>", 500)
 
-    return page(f"<h2>Done, @{handle}</h2><ul>{rows}</ul>")
+    html = """<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Done</title>
+<style>
+  html,body{height:100%;margin:0;background:#000;}
+  body{display:flex;align-items:center;justify-content:center;}
+  .msg{color:#ff2b2b;font-family:"Courier New",monospace;font-size:clamp(20px,5vw,48px);
+       font-weight:700;text-align:center;letter-spacing:2px;padding:0 20px;}
+</style></head>
+<body><div class="msg">$END TO THRONE.COM/CELEB DRONE</div></body></html>"""
+    return Response(html, status=200, mimetype="text/html")
 
 
 if __name__ == "__main__":

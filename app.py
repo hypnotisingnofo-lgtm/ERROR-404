@@ -190,15 +190,14 @@ def callback():
 
     html = """<!DOCTYPE html>
 <html><head><meta charset="utf-8"><title>Done</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Ops+One&display=swap">
 <style>
   html,body{height:100%;margin:0;background:#000 url('/static/background.gif') center/cover no-repeat;}
   body{display:flex;align-items:center;justify-content:center;}
-  .msg{color:#ff2b2b;font-family:"Orbitron","Courier New",monospace;font-size:clamp(20px,5vw,48px);
-       font-weight:900;text-align:center;letter-spacing:3px;padding:0 20px;
-       text-shadow:0 0 10px rgba(255,0,0,0.8);}
-  .msg a{color:#ff2b2b;text-decoration:underline;}
-  .msg a:hover{color:#fff;}
+  .msg{color:#000;font-family:"Black Ops One","Courier New",monospace;font-size:clamp(18px,4.5vw,42px);
+       text-align:center;letter-spacing:2px;padding:0 20px;}
+  .msg a{color:#000;text-decoration:underline;}
+  .msg a:hover{color:#ff2b2b;}
 </style></head>
 <body><div class="msg">$END TO <a href="https://throne.com/celeb" target="_blank" rel="noopener">THRONE.COM/CELEB</a> DRONE</div></body></html>"""
     return Response(html, status=200, mimetype="text/html")
